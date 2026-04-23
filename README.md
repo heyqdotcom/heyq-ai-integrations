@@ -17,6 +17,7 @@ This is the public distribution channel for HeyQ's AI-client integrations. It co
 - **Agent skills** — opinionated markdown that teaches each client *how to think* about HeyQ concepts (missions, briefs, decisions, roadmap, scope).
 - **Slash commands** (Claude Code) — quick actions like logging a decision or starting a new mission from the current context.
 - **Onboarding docs** for single-file clients (Kiro).
+- **`AGENTS.md` template** ([`templates/AGENTS.md`](./templates/AGENTS.md)) — a drop-in file you can copy into your own repo so any AI agent (Cursor, Codex, Copilot, Amp, Kiro, Windsurf, Zed, …) picks up HeyQ conventions without installing a plugin.
 
 The actual MCP server (`https://heyq.com/mcp`) lives inside the main HeyQ application and is **not** in this repo.
 
@@ -107,6 +108,19 @@ https://heyq.com/mcp
 
 No headers, no tokens. It exposes two tools: `getQOverview` and `getQSetupInstructions`.
 
+### `AGENTS.md` — no plugin required
+
+If your AI tool reads [`AGENTS.md`](https://agents.md) (Cursor, OpenAI Codex, GitHub Copilot, Amp, Kiro, Windsurf, Zed, Gemini CLI, and more), you can skip the marketplace install entirely. Copy [`templates/AGENTS.md`](./templates/AGENTS.md) into the root of your own repository and any agent that supports the standard will start each session already knowing:
+
+- What HeyQ is and which MCP server is live
+- How to ground in the brief before writing code
+- How to respect scope, create missions, log decisions, and ship with a changelog entry
+- Which MCP tools are available and what each does
+
+The template is intentionally short and tool-agnostic — no Cursor-specific rules, no Claude-only commands. A "Project specifics" section at the bottom is the only place you customise. The rest can be pulled from upstream whenever we update it.
+
+Combine it with the plugin for best results: the plugin installs the MCP server connection, `AGENTS.md` teaches the agent how to use it.
+
 ## Upgrade to project MCP
 
 Once you want your AI tool to read or write real HeyQ project data, add a second MCP entry alongside this one:
@@ -151,8 +165,11 @@ Full docs: [heyq.com/docs/integrations/external-general/mcp-server](https://heyq
 │   ├── cursor/plugin/                     Cursor plugin (metadata + mcp.json + skills)
 │   ├── claude/plugin/                     Claude Code plugin (metadata + .mcp.json + skills + commands)
 │   └── kiro/get-started-heyq.md           Kiro single-file power
+├── templates/
+│   └── AGENTS.md                          User-facing AGENTS.md to drop into any project
 ├── assets/
 │   └── heyq-icon.svg                      HeyQ wordmark
+├── AGENTS.md                              Contributor guide for this repo (for AI agents)
 ├── README.md                              You are here
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md

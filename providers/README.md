@@ -74,6 +74,16 @@ See `claude/plugin/commands/*.md` for examples.
 
 Kiro doesn't use a plugin folder structure — instead, each integration is a single markdown "power" document with frontmatter. See [`kiro/get-started-heyq.md`](./kiro/get-started-heyq.md).
 
+### Why no `.kiro/steering/` files?
+
+Kiro also supports workspace-level [steering files](https://kiro.dev/docs/steering/) (markdown in `.kiro/steering/` with `always|fileMatch|manual` inclusion modes). We intentionally don't ship Kiro-specific steering files here because:
+
+1. **Kiro reads `AGENTS.md`** natively as a standard project context file. The cross-vendor [`templates/AGENTS.md`](../templates/AGENTS.md) covers Kiro users along with Cursor, Codex, Copilot, Amp, Windsurf, Zed, and others — one file, many tools.
+2. **Lower maintenance.** Steering files are tool-specific; `AGENTS.md` is a standard. Shipping both would double the sync burden for no added benefit to Kiro users.
+3. **The Kiro "power" format already serves the marketplace install path.** Users who install the HeyQ power get the full setup document inline.
+
+If a future Kiro-only need emerges (e.g. `fileMatch` steering rules that don't translate to `AGENTS.md`), add a `kiro/steering/` subfolder here and document it. Until then, `AGENTS.md` is the recommended path for Kiro users who aren't using the power.
+
 ## Adding a new provider
 
 1. Create `providers/<client>/` with whatever structure that client expects.

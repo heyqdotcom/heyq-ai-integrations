@@ -167,12 +167,19 @@ Keep both installed. The public server is harmless and provides an onboarding fa
 **Cause:** HeyQ rate-limits public MCP endpoints at 60 requests / minute per IP.
 **Solution:** Back off. Authenticated MCP has higher per-user limits; prefer it for high-frequency workflows.
 
+## Alternative: AGENTS.md
+
+If you'd rather not install this power, Kiro also reads a standard `AGENTS.md` at your project root. The HeyQ integrations repo ships a ready-to-use template that covers the same product-truth conventions (brief-first, scope rules, decision-log template, mission creation guardrails) in a tool-agnostic format — useful if you use Kiro alongside Cursor, Codex, or Copilot on the same project.
+
+Grab it from [`templates/AGENTS.md`](https://github.com/heyqdotcom/heyq-ai-integrations/blob/main/templates/AGENTS.md) and drop it at the root of your repo. You can keep this power installed at the same time — the two complement each other (power = installation walkthrough; `AGENTS.md` = ongoing session behavior).
+
 ## Resources
 
 - [HeyQ](https://heyq.com) — sign up and open your workspace
 - [Docs](https://heyq.com/docs) — full documentation
 - [MCP Server Docs](https://heyq.com/docs/integrations/external-general/mcp-server) — authentication, tools, setup walkthroughs
 - [GitHub: heyq-ai-integrations](https://github.com/heyqdotcom/heyq-ai-integrations) — issues and contributions
+- [AGENTS.md template](https://github.com/heyqdotcom/heyq-ai-integrations/blob/main/templates/AGENTS.md) — drop-in cross-vendor agent guidance
 
 ---
 
