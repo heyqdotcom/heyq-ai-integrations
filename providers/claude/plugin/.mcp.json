@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "heyq": {
+      "type": "http",
+      "url": "https://heyq.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "heyq",
+  "version": "0.1.0",
+  "mcpServers": {
+    "heyq": {
+      "httpUrl": "https://heyq.com/mcp",
+      "oauth": {
+        "enabled": false
+      }
+    }
+  }
+}

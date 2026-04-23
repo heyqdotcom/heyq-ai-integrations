@@ -1,0 +1,21 @@
+{
+  "name": "heyq",
+  "description": "HeyQ plugin for Cursor — connects your AI assistant to your HeyQ product truth (briefs, decisions, missions, roadmap, changelog) via the HeyQ MCP server. Includes agent skills for HeyQ product workflows.",
+  "version": "0.1.0",
+  "author": {
+    "name": "HeyQ",
+    "url": "https://heyq.com"
+  },
+  "homepage": "https://heyq.com/docs/integrations/external-general/mcp-server",
+  "repository": "https://github.com/heyqdotcom/heyq-ai-integrations",
+  "license": "MIT",
+  "keywords": [
+    "heyq",
+    "mcp",
+    "product-management",
+    "product-truth",
+    "missions",
+    "decisions",
+    "vibe-coding"
+  ]
+}
